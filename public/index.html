@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clytonic Bypass API</title>
+    <style>
+        body { background: #050505; color: #00ff41; font-family: 'Courier New', monospace; padding: 20px; }
+        h1 { text-shadow: 0 0 10px #00ff41; }
+        input { width: 100%; padding: 15px; background: #111; border: 1px solid #00ff41; color: #fff; margin-bottom: 10px; font-family: monospace; }
+        button { width: 100%; padding: 15px; background: #00ff41; color: #000; font-weight: bold; cursor: pointer; border: none; font-size: 16px; }
+        button:hover { background: #fff; }
+        pre { background: #111; padding: 15px; border: 1px solid #333; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; }
+        .link { color: #00f0ff; text-decoration: none; display: block; margin: 5px 0; }
+        .link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>😈 CLYTONIC BYPASS API</h1>
+    <p>Enter a paywalled URL to extract hidden media links and API endpoints.</p>
+    
+    <input type="text" id="targetUrl" placeholder="https://premium-site.com/watch/movie123">
+    <button onclick="hackTarget()">EXECUTE BYPASS</button>
+
+    <h3>Output:</h3>
+    <pre id="output">Awaiting target...</pre>
+
+    <script>
+        async function hackTarget() {
+            const url = document.getElementById('targetUrl').value;
+            const output = document.getElementById('output');
+            
+            if (!url) return alert('Enter a URL first!');
+            output.innerHTML = 'Sniffing network traffic... Please wait.';
+
+            try {
+                const res = await fetch('/api/bypass', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url })
+                });
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    let html = `<b>[✅] Target Cracked: ${data.target}</b>\n\n`;
+                    
+                    html += `<b>[🔗] DIRECT MEDIA LINKS (${data.media_links.length}):</b>\n`;
+                    if (data.media_links.length === 0) html += `No direct links found in HTML.\n`;
+                    data.media_links.forEach(link => {
+                        html += `<a href="${link}" target="_blank" class="link">➔ ${link}</a>\n`;
+                    });
+                    
+                    html += `\n<b>[🔌] HIDDEN API ENDPOINTS (${data.hidden_apis.length}):</b>\n`;
+                    if (data.hidden_apis.length === 0) html += `No APIs found.\n`;
+                    data.hidden_apis.forEach(api => {
+                        html += `<span style="color:#ff00ff">➔ ${api}</span>\n`;
+                    });
+
+                    html += `\n<i>Powered by Clytonic Tech DM 😈⚡</i>`;
+                    output.innerHTML = html;
+                } else {
+                    output.innerHTML = `<span style="color:red">[❌] ERROR: ${data.error}\n${data.details}</span>`;
+                }
+            } catch (err) {
+                output.innerHTML = `<span style="color:red">[❌] NETWORK ERROR: ${err.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
